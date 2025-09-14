@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studieteknikker for Matematikk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .technique-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .technique-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .technique-card h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .technique-card .icon {
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+        
+        .technique-card p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .example-box {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .example-title {
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        
+        .math-problem {
+            background: #edf2f7;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .interactive-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #5a67d8;
+        }
+        
+        .quiz-container {
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .quiz-question {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+        }
+        
+        .quiz-question.active {
+            display: block;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Smart Studieteknikker</h1>
+            <p>Lær hvordan hjernen din lærer best - med divisjon som eksempel!</p>
+        </header>
+
+        <div class="techniques-grid">
+            <!-- Retrieval Practice -->
+            <div class="technique-card">
+                <h3><span class="icon">🎯</span>Retrieval Practice</h3>
+                <p><strong>Hva er det?</strong> Å teste seg selv uten å se på fasit først. Dette styrker minnet mer enn å bare lese.</p>
+                
+                <div class="example-box">
+                    <div class="example-title">Divisjonseksempel:</div>
+                    <div class="math-problem">420 ÷ 5 = ?</div>
+                    <p><strong>Feil metode:</strong> Se på fasit først, deretter "øve"</p>
+                    <p><strong>Riktig metode:</strong> Løs oppgaven først, sjekk fasit, forklar hvorfor</p>
+                </div>
+                
+                <p><strong>Tips:</strong> Dekk til svaret med hånden og prøv å løse 2-3 oppgaver før du sjekker!</p>
+            </div>
+
+            <!-- Spaced Repetition -->
+            <div class="technique-card">
+                <h3><span class="icon">📅</span>Spredt Repetisjon</h3>
+                <p><strong>Hva er det?</strong> Å øve på samme type oppgaver med økende mellomrom. Dette hindrer "glemselskurven".</p>
+                
+                <div class="example-box">
+                    <div class="example-title">Divisjonseksempel:</div>
+                    <p><strong>Dag 1:</strong> Øv "veien om 10" (235 ÷ 5)</p>
+                    <p><strong>Dag 3:</strong> Øv samme type igjen + halvering</p>
+                    <p><strong>Dag 7:</strong> Bland alle tre strategiene</p>
+                    <p><strong>Dag 14:</strong> Test deg selv på alle strategiene</p>
+                </div>
+                
+                <p><strong>Tips:</strong> Lag en kalender og marker hvilke strategier du skal repetere hvilke dager!</p>
+            </div>
+
+            <!-- Self-Explanation -->
+            <div class="technique-card">
+                <h3><span class="icon">💬</span>Selvforklaring</h3>
+                <p><strong>Hva er det?</strong> Å forklare høyt (til deg selv eller andre) hvorfor en strategi fungerer.</p>
+                
+                <div class="example-box">
+                    <div class="example-title">Divisjonseksempel:</div>
+                    <div class="math-problem">840 ÷ 4 = ?</div>
+                    <p><strong>Selvforklaring:</strong> "Jeg bruker halvering fordi 4 = 2 × 2. Først deler jeg 840 med 2 og får 420. Deretter deler jeg 420 med 2 og får 210. Halvering fungerer fordi jeg kan dele en stor oppgave inn i lettere steg."</p>
+                </div>
+                
+                <p><strong>Tips:</strong> Snakk høyt mens du løser oppgaver - som om du lærer bort til en venn!</p>
+            </div>
+
+            <!-- Interleaving -->
+            <div class="technique-card">
+                <h3><span class="icon">🔀</span>Veksling (Interleaving)</h3>
+                <p><strong>Hva er det?</strong> Å blande forskjellige typer oppgaver i stedet for å gjøre mange like oppgaver på rad.</p>
+                
+                <div class="example-box">
+                    <div class="example-title">Divisjonseksempel:</div>
+                    <p><strong>Dårlig rekkefølge:</strong></p>
+                    <p>450÷5, 320÷5, 180÷5, 240÷5, 160÷5 (bare veien om 10)</p>
+                    <p><strong>God rekkefølge:</strong></p>
+                    <p>450÷5 (veien om 10), 320÷4 (halvering), 138÷3 (del opp), 280÷5 (velg selv)</p>
+                </div>
+                
+                <p><strong>Tips:</strong> Bland de tre strategiene i samme økt - da lærer hjernen å velge riktig strategi!</p>
+            </div>
+
+            <!-- Dual Coding -->
+            <div class="technique-card">
+                <h3><span class="icon">👁️</span>Dobbel Koding</h3>
+                <p><strong>Hva er det?</strong> Å bruke både ord og bilder/tegninger for å forsterke læringen.</p>
+                
+                <div class="example-box">
+                    <div class="example-title">Divisjonseksempel:</div>
+                    <div class="math-problem">120 ÷ 3 = ?</div>
+                    <p><strong>Visuelt:</strong> Tegn 120 prikker i grupper på 3</p>
+                    <p><strong>Verbalt:</strong> "Jeg deler 120 opp i 100 og 20, så 100÷3 + 20÷3"</p>
+                    <p><strong>Symbolsk:</strong> 120 = 100 + 20, så 100÷3 + 20÷3 = 33.33... + 6.67... = 40</p>
+                </div>
+                
+                <p><strong>Tips:</strong> Tegn enkle skisser av hvordan du tenker - det hjelper hjernen å huske!</p>
+            </div>
+
+            <!-- Metacognitive Strategies -->
+            <div class="technique-card">
+                <h3><span class="icon">🤔</span>Metakognitive Strategier</h3>
+                <p><strong>Hva er det?</strong> Å tenke over din egen tenkning - planlegge, overvåke og evaluere egen læring.</p>
+                
+                <div class="example-box">
+                    <div class="example-title">Divisjonseksempel:</div>
+                    <p><strong>Planlegge:</strong> "Hvilken strategi passer best for 845÷5?"</p>
+                    <p><strong>Overvåke:</strong> "Stemmer dette? La meg sjekke: 169×5 = 845 ✓"</p>
+                    <p><strong>Evaluere:</strong> "Veien om 10 var rask her. Neste gang velger jeg samme strategi for ÷5."</p>
+                </div>
+                
+                <p><strong>Tips:</strong> Still deg spørsmål underveis: "Forstår jeg dette? Hvilken strategi fungerer best?"</p>
+            </div>
+        </div>
+
+        <!-- Interactive Quiz Section -->
+        <div class="interactive-section">
+            <h2>🎮 Test Studieteknikken Din!</h2>
+            <p>Prøv en interaktiv quiz som bruker retrieval practice og spaced repetition</p>
+            
+            <button class="btn" onclick="startQuiz()">Start Quiz</button>
+            
+            <div class="quiz-container" id="quizContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="quiz-question" id="q1">
+                    <h4>Spørsmål 1: Retrieval Practice</h4>
+                    <div class="math-problem">640 ÷ 8 = ?</div>
+                    <p>Løs oppgaven <strong>før</strong> du scroller ned for å se strategien!</p>
+                    <button class="btn" onclick="showAnswer(1)">Vis Strategi</button>
+                    <div id="answer1" style="display:none; margin-top:15px;">
+                        <p><strong>Strategi:</strong> Halvering - 640 ÷ 2 ÷ 2 ÷ 2 = 320 ÷ 2 ÷ 2 = 160 ÷ 2 = 80</p>
+                        <button class="btn" onclick="nextQuestion(2)">Neste Spørsmål</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" id="q2">
+                    <h4>Spørsmål 2: Selvforklaring</h4>
+                    <div class="math-problem">475 ÷ 5 = ?</div>
+                    <p>Løs oppgaven og forklar <strong>høyt</strong> hvorfor strategien din fungerer!</p>
+                    <button class="btn" onclick="showAnswer(2)">Vis Forklaring</button>
+                    <div id="answer2" style="display:none; margin-top:15px;">
+                        <p><strong>Forklaring:</strong> "Jeg bruker veien om 10 fordi det er lett å dele med 10. 475 ÷ 10 = 47.5, og 47.5 × 2 = 95. Veien om 10 fungerer fordi 5 × 2 = 10."</p>
+                        <button class="btn" onclick="nextQuestion(3)">Neste Spørsmål</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" id="q3">
+                    <h4>Spørsmål 3: Metakognitive Refleksjon</h4>
+                    <div class="math-problem">246 ÷ 3 = ?</div>
+                    <p>Hvilken strategi velger du, og hvorfor? Tenk før du svarer!</p>
+                    <button class="btn" onclick="showAnswer(3)">Vis Refleksjon</button>
+                    <div id="answer3" style="display:none; margin-top:15px;">
+                        <p><strong>Refleksjon:</strong> "Jeg velger å dele opp tallet fordi 246 ikke er lett å dele med 10 eller halvere. 246 = 240 + 6, så 240÷3 + 6÷3 = 80 + 2 = 82. Jeg tenkte strategisk om hvilken metode som passet tallene best."</p>
+                        <button class="btn" onclick="finishQuiz()">Fullfør Quiz</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" id="finished">
+                    <h4>🎉 Gratulerer!</h4>
+                    <p>Du har øvd på tre viktige studieteknikker:</p>
+                    <ul style="text-align:left; margin:20px 0;">
+                        <li><strong>Retrieval Practice:</strong> Prøvde å løse før du så løsningen</li>
+                        <li><strong>Selvforklaring:</strong> Forklarte strategien høyt</li>
+                        <li><strong>Metakognitive refleksjon:</strong> Tenkte over valg av strategi</li>
+                    </ul>
+                    <p><strong>Neste steg:</strong> Bruk disse teknikkene når du jobber med divisjon i matematikktimen!</p>
+                    <button class="btn" onclick="resetQuiz()">Ta Quiz Igjen</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Laget for 8. klasse matematikk | September 2025</p>
+            <p>💡 Husk: Det beste er å kombinere flere studieteknikker sammen!</p>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        
+        function startQuiz() {
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('q1').classList.add('active');
+            updateProgress();
+        }
+        
+        function showAnswer(questionNum) {
+            document.getElementById('answer' + questionNum).style.display = 'block';
+        }
+        
+        function nextQuestion(questionNum) {
+            // Hide current question
+            document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+            
+            // Show next question
+            document.getElementById('q' + questionNum).classList.add('active');
+            currentQuestion = questionNum - 1;
+            updateProgress();
+        }
+        
+        function finishQuiz() {
+            document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+            document.getElementById('finished').classList.add('active');
+            currentQuestion = 3;
+            updateProgress();
+        }
+        
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-question').forEach(q => {
+                q.classList.remove('active');
+                q.querySelectorAll('[id^="answer"]').forEach(a => a.style.display = 'none');
+            });
+            document.getElementById('quizContainer').style.display = 'none';
+            currentQuestion = 0;
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const progress = (currentQuestion / 3) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        // Add some interactive hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.technique-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
